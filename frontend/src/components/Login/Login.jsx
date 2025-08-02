@@ -1,13 +1,16 @@
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import styles from "./Login.module.css";
-import { useState } from "react";
+import { lazy, useState } from "react";
+
 import { ENDPOINT_API, isEmail, isEmpty } from "../../lib/utils";
-import Input from "../../components/Input/Input.jsx";
-import Spinner from "../../ui/Spinner/Spinner";
 import { checkAuthThunk } from "../../store/thunks/authThunk.js";
 import { showToast } from "../../lib/toast.js";
 import { useFetch } from "../../hooks/useFetch.js";
+
+const Input = lazy(() => import("../../components/Input/Input.jsx"));
+const Spinner = lazy(() => import("../../ui/Spinner/Spinner"));
+
+import styles from "./Login.module.css";
 
 const Login = () => {
   const navigate = useNavigate();

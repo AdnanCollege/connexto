@@ -1,13 +1,16 @@
-import styles from "./Signup.module.css";
-import { useState } from "react";
-import { compareString, ENDPOINT_API, isEmail, isEmpty } from "../../lib/utils";
-import Input from "../../components/Input/Input.jsx";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
+import { lazy, useState } from "react";
+
+import { compareString, ENDPOINT_API, isEmail, isEmpty } from "../../lib/utils";
 import { checkAuthThunk } from "../../store/thunks/authThunk.js";
 import { showToast } from "../../lib/toast.js";
 import { useFetch } from "../../hooks/useFetch";
-import Spinner from "../../ui/Spinner/Spinner";
+
+const Input = lazy(() => import("../../components/Input/Input.jsx"));
+const Spinner = lazy(() => import("../../ui/Spinner/Spinner"));
+
+import styles from "./Signup.module.css";
 
 const Signup = () => {
   const navigate = useNavigate();

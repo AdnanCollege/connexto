@@ -1,14 +1,11 @@
+import { lazy } from "react";
+
 import { useEffect, useState } from "react";
-import { useFetch } from "../../../hooks/useFetch";
-
-import User from "../User/User";
-import UserBadge from "../UserBadge/UserBadge";
-
-import styles from "./GroupChatForm.module.css";
-import { useNavigate } from "react-router";
-import { showToast } from "../../../lib/toast";
-import GroupChatEditForm from "./GroupChatEditForm/GroupChatEditForm";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router";
+
+import { useFetch } from "../../../hooks/useFetch";
+import { showToast } from "../../../lib/toast";
 import {
   handleAddToMyChats,
   handleAddUserToGroup,
@@ -16,6 +13,13 @@ import {
   triggerRefetch,
 } from "../../../store/slices/chatSlice";
 import { ENDPOINT, ENDPOINT_API } from "../../../lib/utils";
+
+const User = lazy(() => import("../User/User"));
+const UserBadge = lazy(() => import("../UserBadge/UserBadge"));
+const GroupChatEditForm = lazy(() => import("./GroupChatEditForm/GroupChatEditForm"));
+
+import styles from "./GroupChatForm.module.css";
+
 
 const GroupChatForm = ({ onClose, onSuccess, edit = false }) => {
   const [chatNameInput, setChatNameInput] = useState("");

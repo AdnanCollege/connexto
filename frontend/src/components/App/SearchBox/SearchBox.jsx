@@ -1,15 +1,18 @@
+import { lazy } from "react";
 import { motion } from "motion/react";
-
 import { useEffect, useRef, useState } from "react";
-import styles from "./SearchBox.module.css";
 import { useNavigate } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
+
 import { useFetch } from "../../../hooks/useFetch";
-import User from "../User/User";
-import Spinner from "../../../ui/Spinner/Spinner";
 import { chatThunk } from "../../../store/thunks/chatThunk";
 import { showToast } from "../../../lib/toast";
 import { ENDPOINT_API } from "../../../lib/utils";
+
+const User = lazy(() => import("../User/User"));
+const Spinner = lazy(() => import("../../../ui/Spinner/Spinner"));
+
+import styles from "./SearchBox.module.css";
 
 const SearchBox = () => {
   const [userName, setUserName] = useState("");

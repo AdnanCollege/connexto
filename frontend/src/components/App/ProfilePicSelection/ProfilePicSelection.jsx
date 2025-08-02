@@ -1,16 +1,17 @@
+import { lazy } from "react";
 import { forwardRef, useRef } from "react";
 import { MdEdit } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
-
-import { useFetch } from "../../../hooks/useFetch";
 import { useState } from "react";
 
-import Spinner from "../../../ui/Spinner/Spinner";
-
-import styles from "./ProfilePicSelection.module.css";
+import { useFetch } from "../../../hooks/useFetch";
 import { showToast } from "../../../lib/toast";
 import { handleUpdateProfilePic } from "../../../store/slices/authSlice";
 import { ENDPOINT_API } from "../../../lib/utils";
+
+const Spinner = lazy(() => import("../../../ui/Spinner/Spinner"));
+
+import styles from "./ProfilePicSelection.module.css";
 
 const ProfilePicSelection = forwardRef(({ loggedUser, onChange }, ref) => {
   const dispatch = useDispatch();

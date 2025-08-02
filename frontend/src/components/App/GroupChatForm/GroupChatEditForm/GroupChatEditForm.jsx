@@ -1,14 +1,15 @@
+import { lazy } from "react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
-import { useFetch } from "../../../../hooks/useFetch";
 
-import User from "../../User/User";
-import UserBadge from "../../UserBadge/UserBadge";
+import { useFetch } from "../../../../hooks/useFetch";
+import { showToast } from "../../../../lib/toast";
+import { ENDPOINT_API } from "../../../../lib/utils";
+
+const User = lazy(() => import("../../User/User"));
+const UserBadge = lazy(() => import("../../UserBadge/UserBadge"));
 
 import styles from "../GroupChatForm.module.css";
-import { showToast } from "../../../../lib/toast";
-
-import { ENDPOINT_API } from "../../../../lib/utils";
 
 const GroupChatEditForm = ({
   onCreate,

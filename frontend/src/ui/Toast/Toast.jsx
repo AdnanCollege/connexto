@@ -1,11 +1,13 @@
+import { lazy } from "react";
+
 import { MdOutlineDoneOutline } from "react-icons/md";
 import { ImCross } from "react-icons/im";
 
 import styles from "./Toast.module.css";
 import { useRef } from "react";
 import { useEffect } from "react";
-import ToastPortal from "./ToastPortal/ToastPortal";
-import Progress from "../Progress/Progress";
+const ToastPortal = lazy(() => import("./ToastPortal/ToastPortal"));
+const Progress = lazy(() => import("../Progress/Progress"));
 
 const Toast = ({
   type,

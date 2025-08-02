@@ -1,17 +1,21 @@
-import Spinner from "../../../ui/Spinner/Spinner";
-import Chat from "../Chat/Chat";
-import styles from "./Sidebar.module.css";
+import { lazy } from "react";
+import { AnimatePresence } from "motion/react";
 import { useDispatch, useSelector } from "react-redux";
+import { useState } from "react";
+import { useEffect } from "react";
+
 import {
   handleActiveChat,
   handleGoToChat,
 } from "../../../store/slices/chatSlice";
-import { useEffect } from "react";
 import { myChatThunk } from "../../../store/thunks/myChatThunk ";
-import { useState } from "react";
-import ModalPortal from "../../../ui/Modal/Modal";
-import GroupChatForm from "../GroupChatForm/GroupChatForm";
-import { AnimatePresence } from "motion/react";
+
+const Spinner = lazy(() => import("../../../ui/Spinner/Spinner"));
+const Chat = lazy(() => import("../Chat/Chat"));
+const ModalPortal = lazy(() => import("../../../ui/Modal/Modal"));
+const GroupChatForm = lazy(() => import("../GroupChatForm/GroupChatForm"));
+
+import styles from "./Sidebar.module.css";
 
 const Sidebar = () => {
   const dispatch = useDispatch();

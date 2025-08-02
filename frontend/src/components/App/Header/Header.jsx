@@ -1,14 +1,16 @@
 import { AnimatePresence, motion } from "motion/react";
-
 import { IoIosSearch } from "react-icons/io";
 import { SlLogout } from "react-icons/sl";
 import { CgProfile } from "react-icons/cg";
-
 import { FaBell } from "react-icons/fa";
-
-import styles from "./Header.module.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useRef } from "react";
+import { lazy } from "react";
+
+import { myChatThunk } from "../../../store/thunks/myChatThunk ";
+import { ENDPOINT_API } from "../../../lib/utils";
 import { checkAuthThunk } from "../../../store/thunks/authThunk";
 import {
   handleActiveChat,
@@ -16,15 +18,14 @@ import {
   removeActiveChat,
   triggerRefetch,
 } from "../../../store/slices/chatSlice";
-import { useDispatch, useSelector } from "react-redux";
 import { showToast } from "../../../lib/toast";
 import { useFetch } from "../../../hooks/useFetch";
 import { handleRemoveNotificationById } from "../../../store/slices/notificationSlice";
-import ModalPortal from "../../../ui/Modal/Modal";
-import { useRef } from "react";
-import ProfilePicSelection from "../ProfilePicSelection/ProfilePicSelection";
-import { myChatThunk } from "../../../store/thunks/myChatThunk ";
-import { ENDPOINT_API } from "../../../lib/utils";
+
+const ModalPortal = lazy(() => import("../../../ui/Modal/Modal"));
+const ProfilePicSelection = lazy(() => import("../ProfilePicSelection/ProfilePicSelection"));
+
+import styles from "./Header.module.css";
 
 const Header = () => {
   const [showModal, setShowModal] = useState(false);
@@ -207,7 +208,6 @@ const Header = () => {
               onMouseEnter={() => setShowProfileOptions(true)}
               onMouseLeave={() => setShowProfileOptions(false)}
             >
-              {console.log(profilePic, user.profilePic)}
               <img
                 onClick={() => setShowProfileOptions((prevState) => !prevState)}
                 className={`${styles.profile__pic}`}

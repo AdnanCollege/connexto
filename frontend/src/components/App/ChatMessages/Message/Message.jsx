@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
-
 import { useSelector } from "react-redux";
+
 import styles from "./Message.module.css";
 
 const Message = ({ message, isUserSender, showAvatar }) => {

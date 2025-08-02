@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { motion } from "motion/react";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -6,20 +7,23 @@ import { IoArrowBackOutline } from "react-icons/io5";
 import { useEffect, useRef, useState } from "react";
 import io from "socket.io-client";
 
-import Message from "./Message/Message.jsx";
-import EmptyChatMessages from "./EmptyChatMessages/EmptyChatMessages.jsx";
+const Message = lazy(() => import("./Message/Message.jsx"));
+const EmptyChatMessages = lazy(() => import("./EmptyChatMessages/EmptyChatMessages.jsx"));
+const ModalPortal = lazy(() => import("../../../ui/Modal/Modal.jsx"));
+const GroupChatForm = lazy(() => import("../GroupChatForm/GroupChatForm.jsx"));
+const ChatMessageInput = lazy(() => import("./ChatMessageInput/ChatMessageInput.jsx"));
+
 import styles from "./ChatMessages.module.css";
-import ModalPortal from "../../../ui/Modal/Modal.jsx";
-import GroupChatForm from "../GroupChatForm/GroupChatForm.jsx";
+
 import { myChatThunk } from "../../../store/thunks/myChatThunk .js";
 import {
   handleGoToChats,
   handlePushLatestMessage,
 } from "../../../store/slices/chatSlice.js";
-import ChatMessageInput from "./ChatMessageInput/ChatMessageInput.jsx";
 import { useFetch } from "../../../hooks/useFetch.js";
 import { handleAddNotification } from "../../../store/slices/notificationSlice.js";
 import { ENDPOINT, ENDPOINT_API } from "../../../lib/utils.js";
+
 
 const ChatMessages = () => {
   const socketRef = useRef();

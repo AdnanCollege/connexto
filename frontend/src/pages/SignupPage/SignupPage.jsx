@@ -1,5 +1,6 @@
-import React from 'react'
-import Signup from '../../components/Signup/Signup'
+import { lazy } from "react"
+
+const Signup = lazy(() => import('../../components/Signup/Signup'));
 
 const SignupPage = () => {
   return (

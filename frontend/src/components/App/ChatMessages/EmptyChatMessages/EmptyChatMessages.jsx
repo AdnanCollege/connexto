@@ -1,8 +1,8 @@
 import { IoArrowBackOutline } from "react-icons/io5";
-
-import styles from "./EmptyChatMessages.module.css";
-import { handleGoToChats } from "../../../../store/slices/chatSlice";
 import { useDispatch } from "react-redux";
+
+import { handleGoToChats } from "../../../../store/slices/chatSlice";
+import styles from "./EmptyChatMessages.module.css";
 
 const EmptyChatMessages = () => {
   const dispatch = useDispatch();
