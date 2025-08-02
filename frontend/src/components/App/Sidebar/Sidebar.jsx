@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { AnimatePresence } from "motion/react";
 import { useDispatch, useSelector } from "react-redux";
 import { useState } from "react";
@@ -16,6 +16,7 @@ const ModalPortal = lazy(() => import("../../../ui/Modal/Modal"));
 const GroupChatForm = lazy(() => import("../GroupChatForm/GroupChatForm"));
 
 import styles from "./Sidebar.module.css";
+import SpinnerOverlay from "../../../ui/Spinner/SpinnerOverlay/SpinnerOverlay";
 
 const Sidebar = () => {
   const dispatch = useDispatch();
@@ -70,16 +71,18 @@ const Sidebar = () => {
 
   return (
     <>
-      <AnimatePresence>
-        {showModal && (
-          <ModalPortal onClose={setShowModal} showModal={showModal}>
-            <GroupChatForm
-              onClose={setShowModal}
-              onSuccess={handleGroupChatCreated}
-            />{" "}
-          </ModalPortal>
-        )}
-      </AnimatePresence>
+      <Suspense fallback={<SpinnerOverlay />}>
+        <AnimatePresence>
+          {showModal && (
+            <ModalPortal onClose={setShowModal} showModal={showModal}>
+              <GroupChatForm
+                onClose={setShowModal}
+                onSuccess={handleGroupChatCreated}
+              />{" "}
+            </ModalPortal>
+          )}
+        </AnimatePresence>
+      </Suspense>
 
       <div
         className={`${styles.sidebar__container} ${

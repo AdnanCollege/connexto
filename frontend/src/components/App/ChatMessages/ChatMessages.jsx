@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 import { motion } from "motion/react";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -8,10 +8,15 @@ import { useEffect, useRef, useState } from "react";
 import io from "socket.io-client";
 
 const Message = lazy(() => import("./Message/Message.jsx"));
-const EmptyChatMessages = lazy(() => import("./EmptyChatMessages/EmptyChatMessages.jsx"));
+const EmptyChatMessages = lazy(() =>
+  import("./EmptyChatMessages/EmptyChatMessages.jsx")
+);
 const ModalPortal = lazy(() => import("../../../ui/Modal/Modal.jsx"));
 const GroupChatForm = lazy(() => import("../GroupChatForm/GroupChatForm.jsx"));
-const ChatMessageInput = lazy(() => import("./ChatMessageInput/ChatMessageInput.jsx"));
+const ChatMessageInput = lazy(() =>
+  import("./ChatMessageInput/ChatMessageInput.jsx")
+);
+import SpinnerOverlay from "../../../ui/Spinner/SpinnerOverlay/SpinnerOverlay.jsx";
 
 import styles from "./ChatMessages.module.css";
 
@@ -23,7 +28,6 @@ import {
 import { useFetch } from "../../../hooks/useFetch.js";
 import { handleAddNotification } from "../../../store/slices/notificationSlice.js";
 import { ENDPOINT, ENDPOINT_API } from "../../../lib/utils.js";
-
 
 const ChatMessages = () => {
   const socketRef = useRef();
@@ -179,13 +183,15 @@ const ChatMessages = () => {
       {showModal &&
         activeChat.isGroupChat &&
         selectedChat == activeChat?._id && (
-          <ModalPortal onClose={setShowModal} showModal={showModal}>
-            <GroupChatForm
-              onClose={setShowModal}
-              edit={true}
-              onSuccess={handleGroupChatCreated}
-            />{" "}
-          </ModalPortal>
+          <Suspense fallback={<SpinnerOverlay />}>
+            <ModalPortal onClose={setShowModal} showModal={showModal}>
+              <GroupChatForm
+                onClose={setShowModal}
+                edit={true}
+                onSuccess={handleGroupChatCreated}
+              />{" "}
+            </ModalPortal>
+          </Suspense>
         )}
       {showModal &&
         selectedChat == activeChat?._id &&
@@ -207,7 +213,11 @@ const ChatMessages = () => {
           goToChat ? styles.visible : styles.not__visible
         }`}
       >
-        {activeChat === "" && <EmptyChatMessages />}
+        {activeChat === "" && (
+          <Suspense fallback={<SpinnerOverlay />}>
+            <EmptyChatMessages />
+          </Suspense>
+        )}
         {activeChat !== undefined && activeChat !== "" && (
           <>
             <div className={`${styles.chat__message__header}`}>
@@ -260,26 +270,30 @@ const ChatMessages = () => {
                   const showAvatar = !streakContinues;
 
                   return (
-                    <Message
-                      key={msg._id}
-                      message={msg}
-                      isUserSender={isUserSender}
-                      showAvatar={showAvatar}
-                    />
+                    <Suspense fallback={<SpinnerOverlay />}>
+                      <Message
+                        key={msg._id}
+                        message={msg}
+                        isUserSender={isUserSender}
+                        showAvatar={showAvatar}
+                      />
+                    </Suspense>
                   );
                 })}
               <div ref={bottomRef}></div>
             </div>
             <div className={`${styles.chat__messages__footer}`}>
               {socketRef.current && (
-                <ChatMessageInput
-                  socket={socketRef?.current}
-                  socketConnected={socketConnected}
-                  activeChat={activeChat}
-                  draft={draft[activeChat?._id] || ""}
-                  onDraftChange={handleDraftChange}
-                  onSend={handleSendMessage}
-                />
+                <Suspense fallback={<SpinnerOverlay />}>
+                  <ChatMessageInput
+                    socket={socketRef?.current}
+                    socketConnected={socketConnected}
+                    activeChat={activeChat}
+                    draft={draft[activeChat?._id] || ""}
+                    onDraftChange={handleDraftChange}
+                    onSend={handleSendMessage}
+                  />
+                </Suspense>
               )}
             </div>
           </>

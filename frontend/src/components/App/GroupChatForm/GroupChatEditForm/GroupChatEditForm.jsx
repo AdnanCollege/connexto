@@ -1,4 +1,3 @@
-import { lazy } from "react";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 
@@ -6,9 +5,9 @@ import { useFetch } from "../../../../hooks/useFetch";
 import { showToast } from "../../../../lib/toast";
 import { ENDPOINT_API } from "../../../../lib/utils";
 
-const User = lazy(() => import("../../User/User"));
-const UserBadge = lazy(() => import("../../UserBadge/UserBadge"));
-
+import User from "../../User/User";
+import UserBadge from "../../UserBadge/UserBadge";
+import SpinnerOverlay from "../../../../ui/Spinner/SpinnerOverlay/SpinnerOverlay.jsx";
 import styles from "../GroupChatForm.module.css";
 
 const GroupChatEditForm = ({

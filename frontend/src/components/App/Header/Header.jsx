@@ -3,7 +3,7 @@ import { IoIosSearch } from "react-icons/io";
 import { SlLogout } from "react-icons/sl";
 import { CgProfile } from "react-icons/cg";
 import { FaBell } from "react-icons/fa";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useRef } from "react";
@@ -23,9 +23,12 @@ import { useFetch } from "../../../hooks/useFetch";
 import { handleRemoveNotificationById } from "../../../store/slices/notificationSlice";
 
 const ModalPortal = lazy(() => import("../../../ui/Modal/Modal"));
-const ProfilePicSelection = lazy(() => import("../ProfilePicSelection/ProfilePicSelection"));
+const ProfilePicSelection = lazy(() =>
+  import("../ProfilePicSelection/ProfilePicSelection")
+);
 
 import styles from "./Header.module.css";
+import SpinnerOverlay from "../../../ui/Spinner/SpinnerOverlay/SpinnerOverlay.jsx";
 
 const Header = () => {
   const [showModal, setShowModal] = useState(false);
@@ -83,17 +86,19 @@ const Header = () => {
   return (
     <>
       {showModal && (
-        <ModalPortal onClose={setShowModal} showModal={showModal}>
-          <div className={`${styles.single__chat__details}`}>
-            <ProfilePicSelection
-              loggedUser={loggedUser}
-              // onChange={handleChange}
-              ref={inputFileRef}
-            />
-            <h4>{loggedUser.name}</h4>
-            <p>{loggedUser.email}</p>
-          </div>
-        </ModalPortal>
+        <Suspense fallback={<SpinnerOverlay />}>
+          <ModalPortal onClose={setShowModal} showModal={showModal}>
+            <div className={`${styles.single__chat__details}`}>
+              <ProfilePicSelection
+                loggedUser={loggedUser}
+                // onChange={handleChange}
+                ref={inputFileRef}
+              />
+              <h4>{loggedUser.name}</h4>
+              <p>{loggedUser.email}</p>
+            </div>
+          </ModalPortal>
+        </Suspense>
       )}
       <header className={`${styles.main__header}`}>
         <nav className={`${styles.main__navbar}`}>

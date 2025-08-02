@@ -19,6 +19,7 @@ import {
   toastReducer,
   registerDispatch,
 } from "./lib/toast";
+import SpinnerOverlay from "./ui/Spinner/SpinnerOverlay/SpinnerOverlay.jsx";
 
 function App() {
   const dispatch = useDispatch();
@@ -73,7 +74,7 @@ function App() {
 
   return (
     <>
-      <Suspense fallback={<Spinner />}>
+      <Suspense fallback={<SpinnerOverlay />}>
         <RouterProvider router={router} />
         {toastState.show && (
           <Toast

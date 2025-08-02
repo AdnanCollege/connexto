@@ -7,7 +7,7 @@ import { checkAuthThunk } from "../../store/thunks/authThunk.js";
 import { showToast } from "../../lib/toast.js";
 import { useFetch } from "../../hooks/useFetch";
 
-const Input = lazy(() => import("../../components/Input/Input.jsx"));
+import Input from "../../components/Input/Input.jsx";
 const Spinner = lazy(() => import("../../ui/Spinner/Spinner"));
 
 import styles from "./Signup.module.css";

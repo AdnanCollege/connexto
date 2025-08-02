@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -14,12 +14,14 @@ import {
 } from "../../../store/slices/chatSlice";
 import { ENDPOINT, ENDPOINT_API } from "../../../lib/utils";
 
-const User = lazy(() => import("../User/User"));
-const UserBadge = lazy(() => import("../UserBadge/UserBadge"));
-const GroupChatEditForm = lazy(() => import("./GroupChatEditForm/GroupChatEditForm"));
+import User from "../User/User";
+import UserBadge from "../UserBadge/UserBadge";
+const GroupChatEditForm = lazy(() =>
+  import("./GroupChatEditForm/GroupChatEditForm")
+);
+import SpinnerOverlay from "../../../ui/Spinner/SpinnerOverlay/SpinnerOverlay.jsx";
 
 import styles from "./GroupChatForm.module.css";
-
 
 const GroupChatForm = ({ onClose, onSuccess, edit = false }) => {
   const [chatNameInput, setChatNameInput] = useState("");
@@ -244,17 +246,19 @@ const GroupChatForm = ({ onClose, onSuccess, edit = false }) => {
 
   if (edit) {
     return (
-      <GroupChatEditForm
-        onCreate={handleCreateGroup}
-        onAddUser={handleAddUsers}
-        onRemoveUser={handleRemoveUser}
-        onChangeUser={handleSearchUsers}
-        usersInput={usersInput}
-        setUsersInput={setUsersInput}
-        userSearchResults={userSearchResults}
-        onSuccess={onSuccess}
-        chatUsers={users}
-      />
+      <Suspense fallback={<SpinnerOverlay />}>
+        <GroupChatEditForm
+          onCreate={handleCreateGroup}
+          onAddUser={handleAddUsers}
+          onRemoveUser={handleRemoveUser}
+          onChangeUser={handleSearchUsers}
+          usersInput={usersInput}
+          setUsersInput={setUsersInput}
+          userSearchResults={userSearchResults}
+          onSuccess={onSuccess}
+          chatUsers={users}
+        />
+      </Suspense>
     );
   }
 

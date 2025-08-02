@@ -4,7 +4,7 @@ import { BsSend } from "react-icons/bs";
 import { useEffect, useState } from "react";
 import { useRef } from "react";
 
-const TypingIndicator = lazy(() => import("../../../../ui/TypingIndicator/TypingIndicator"));
+import TypingIndicator from "../../../../ui/TypingIndicator/TypingIndicator";
 
 import styles from "./ChatMessageInput.module.css";
 

@@ -9,8 +9,8 @@ import { chatThunk } from "../../../store/thunks/chatThunk";
 import { showToast } from "../../../lib/toast";
 import { ENDPOINT_API } from "../../../lib/utils";
 
-const User = lazy(() => import("../User/User"));
-const Spinner = lazy(() => import("../../../ui/Spinner/Spinner"));
+import User from "../User/User";
+import Spinner from "../../../ui/Spinner/Spinner";
 
 import styles from "./SearchBox.module.css";
 
