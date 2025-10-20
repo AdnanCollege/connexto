@@ -21,16 +21,30 @@ export const getMessages = async (req, res, next) => {
 export const sendMessage = async (req, res, next) => {
   try {
     const { chatId, content } = req.body;
+    const file = req.file || null; // single upload: field name "document"
 
-    if (!chatId || !content) {
-      return res.status(400).json({ message: "Invalid Data Provided!" });
+    if (!chatId) {
+      return res.status(400).json({ message: "chatId is required." });
+    }
+    // Allow: either non-empty content OR a file
+    if (!file && content === "") {
+      return res
+        .status(400)
+        .json({ message: "Provide message content or a document." });
     }
 
+    console.log("file", file);
+    
+    const documentUrl = file ? `/temp/uploads/${file.filename}` : undefined;
+
     const newMessage = new Message({
-      content,
       sender: req.user._id,
       chat: chatId,
+      content,                 // may be empty string
+      ...(documentUrl ? { documents: documentUrl } : {}),
     });
+
+
 
     let result = await newMessage.save();
 

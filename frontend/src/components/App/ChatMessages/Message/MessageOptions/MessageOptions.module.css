@@ -1,0 +1,43 @@
+.container__message__options {
+    position: absolute;
+    top: 100%;
+    top: 30px;
+    right: -10px;
+    max-width: 200px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    padding: 4px 0;
+    display: none;
+    z-index: 10;
+}
+
+.container__message__options > p:first-child {
+    border-top: none;
+}
+
+.container__message__options > p {
+    border-top: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.container__message__options > p:hover {
+    background-color: #ddd;
+}
+
+.show__options {
+    display: block;
+}
+
+.move__right {
+    right: 0;
+}
+
+/* .move__left {
+    left: 38px;
+} */
+
+.container__message__options > p {
+    padding: .3rem 1rem;
+}

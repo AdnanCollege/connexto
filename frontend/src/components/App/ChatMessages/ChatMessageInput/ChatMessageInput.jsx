@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useRef } from "react";
 
 import TypingIndicator from "../../../../ui/TypingIndicator/TypingIndicator";
+import { GrAttachment } from "react-icons/gr";
 
 import styles from "./ChatMessageInput.module.css";
 
@@ -15,10 +16,13 @@ const ChatMessageInput = ({
   draft,
   onDraftChange,
   onSend,
+  onDocumentChange, // 👈 added
 }) => {
   const typingTimeoutRef = useRef();
   const [isCurrentUsertyping, setIsCurrentUsertyping] = useState(false);
   const [isChatPartnertyping, setIsChatPartnertyping] = useState(false);
+  const inputDocFileUploadRef = useRef();
+  const [isAttachmentIconClicked, setIsAttachmentIconClicked] = useState(false);
 
   useEffect(() => {
     setIsChatPartnertyping(false);
@@ -47,6 +51,8 @@ const ChatMessageInput = ({
       socket.off("stop typing");
     };
   }, [socket, activeChat?._id]);
+
+  // removed unnecessary useEffect with handle outside click
 
   const handleChangeInput = (val) => {
     onDraftChange(val);
@@ -82,6 +88,26 @@ const ChatMessageInput = ({
         className={`${styles.chat__messages__input__container}`}
       >
         <div>
+          <GrAttachment
+            onClick={() => {
+              setIsAttachmentIconClicked(true);
+              inputDocFileUploadRef.current?.click(); // trigger hidden file input
+            }}
+            style={{ marginRight: ".5rem", cursor: "pointer" }}
+          />
+          <input
+            ref={inputDocFileUploadRef}
+            type="file"
+            name="document"
+            id=""
+            style={{ opacity: "0", width: "2px" }}
+            onChange={(e) => {
+              const file = e.target.files?.[0] || null;
+              onDocumentChange?.(file); // 👈 pass file up
+              // reset so choosing the same file again still fires onChange
+              e.target.value = "";
+            }}
+          />
           <input
             value={draft}
             placeholder="Type a message.."

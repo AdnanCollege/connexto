@@ -11,6 +11,9 @@ const messageModel = new Schema({
         type: String,
         required: true,
     },
+    documents: {
+        type: String,
+    },
     chat: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Chat',

@@ -105,8 +105,17 @@
   display: none;
 }
 
+.chatmessages__header__icon__container {
+  display: flex;
+  align-items: center;
+}
+
 .chat__details {
   cursor: pointer;
+}
+
+.menu__ai {
+  display: none;
 }
 
 .single__chat__details {
@@ -126,6 +135,30 @@
 
 .chat__messages__footer {
   position: relative;
+}
+
+.option_sc > p {
+  padding: .2rem 0;
+}
+.option_sc > p:hover {
+  background-color: rgba(0, 0, 0, .2);
+  color: black;
+  transition: all .3s ease-in-out;
+}
+
+
+@media (max-width: 857px) {
+  .menu__ai {
+    display: block;
+    margin-left: .7rem;
+    cursor: pointer;
+  }
+  .close__ai__chat {
+    display: none;
+  }
+  .open__ai__chat {
+    display: block;
+  }
 }
 
 @media (max-width: 650px) {

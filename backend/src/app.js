@@ -10,6 +10,7 @@ import { connectDB } from "./lib/database.js";
 import authRoutes from "./routes/auth.route.js";
 import chatRoutes from "./routes/chat.route.js";
 import messageRoutes from "./routes/message.route.js";
+import aiRoutes from "./routes/ai.route.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
@@ -40,6 +41,7 @@ app.use(cookieParser());
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/message", messageRoutes);
+app.use("/api/ai", aiRoutes);
 
 
 if(process.env.NODE_ENV == 'production') {

@@ -13,6 +13,9 @@ const chatSchema = new Schema({
             ref: 'User',
         }
     ],
+    chatSummary: {
+        type: String,
+    },
     latestMessage: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Message',

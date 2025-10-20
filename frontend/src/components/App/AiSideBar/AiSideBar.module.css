@@ -1,0 +1,68 @@
+.container__aisidebar {
+    max-width: 250px;
+    width: 100%;
+    margin-top: .5rem;
+    min-height: 550px;
+    max-height: 650px;
+    height: 650px;
+    border-left: 1px solid #ccc;
+    position: relative;
+}
+
+.wrapper__aisidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+}
+
+.wrapper__aisidebar > h3 {
+    background-color: #ffefef;
+    padding: 1rem .7rem;
+    width: 100%;
+    text-align: center;
+}
+
+.ai__chatmessages__container {
+    padding: 1rem 1rem;
+    overflow: scroll;
+}
+
+.menu__close {
+    display: none;
+}
+
+@media (max-width: 857px) {
+    .container__aisidebar {
+        position: fixed;
+        top: 60px;
+        z-index: 34;
+        background: white;
+        color: black;
+        height: 100vh;
+        width: 90%;
+        max-width: 300px;
+    }
+    .hide__aisidebar {
+        right: -700%;
+    }
+    .show__aisidebar {
+        right: 0;
+    }
+    svg.menu__close {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        cursor: pointer;
+        margin: .4rem 0 0 .4rem;
+        font-size: 1.4rem;
+    }
+}
+@media (max-width: 760px) {
+    .container__aisidebar {
+        display: none;
+    }
+}

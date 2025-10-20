@@ -121,7 +121,8 @@ const Header = () => {
           </div>
 
           <div className={`${styles.app__name}`}>
-            <h1>TalkAbit</h1>
+            <h1>Connexto</h1>
+            {/* <h1>TalkAbit</h1> */}
           </div>
 
           <div className={`${styles.nav__right}`}>

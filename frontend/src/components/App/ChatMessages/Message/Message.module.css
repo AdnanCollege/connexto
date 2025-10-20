@@ -3,6 +3,7 @@
     align-self: flex-end;
     margin: 1rem 0;
     text-align: left;
+    /* position: relative; */
 }
 
 .message__profile__pic {
@@ -18,6 +19,11 @@
     padding: .3rem .7rem;
     border-radius: .3rem;
     font-size: .81rem;
+    padding-right: 1rem;
+}
+
+.message__icon__container {
+    position: relative;
 }
 
 .message__loggedUser {
@@ -30,4 +36,40 @@
 
 .receiver {
     align-self: flex-start;
+}
+
+.message {
+    display: flex;
+    align-items: center;
+}
+
+.message__chat {
+    max-width: 550px;
+}
+
+/* existing classes omitted for brevity */
+
+.message__flagged {
+    background: #ffe5e5;       /* light red background */
+    border: 1px solid #ff4d4f; /* red border */
+    box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.15) inset;
+  }
+  
+  /* if your bubble colors come from sender/receiver classes,
+     keep .message__flagged at the end so it overrides them */
+  
+
+.message__options__container {
+    position: absolute;
+    right: 0;
+    top: 4.5px;
+    cursor: pointer;
+}
+
+.show__threedots {
+    opacity: 1;
+}
+
+.hide__threedots {
+    opacity: 0;
 }
