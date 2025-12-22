@@ -8,7 +8,7 @@ if (!geminiApiKey) {
 
 const googleAI = new GoogleGenerativeAI(geminiApiKey);
 const geminiModel = googleAI.getGenerativeModel({
-  model: "gemini-2.0-flash-001",
+  model: "gemini-1.5-flash",
 });
 
 /**
